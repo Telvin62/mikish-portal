@@ -77,8 +77,12 @@ function doLoginFix(){
     let pass=document.getElementById('lPass').value.trim();
     if(!roll||!pass){alert("Type Roll No and Password");return}
     let users=JSON.parse(localStorage.getItem('mikish_users')||"{}");
-    if(!users[roll]){alert("Account not found for "+roll+". Tap Create Account first. Or use DEMO / 1234");return}
-    if(users[roll].pass!==pass){alert("Wrong password for "+roll);return}
+    // Find user by ROLL FIELD, not by key (fixes 0,1,2 bug)
+    let found=null, foundKey=null;
+    Object.keys(users).forEach(k=>{ let u=users[k]; if(u && (u.roll==roll || k==roll)) {found=u; foundKey=k;} });
+    if(!found){alert("Account not found for "+roll+". Tap your name in Saved Members, then type password. Or use DEMO / 1234");return}
+    if(found.pass!==pass){alert("Wrong password for "+roll+" - Your password is what you set when you created account");return}
+    users[foundKey]=found; localStorage.setItem('mikish_users',JSON.stringify(users));
     localStorage.setItem('mikish_session',roll);
     location.reload();
   }catch(e){alert("Login error: "+e)}
