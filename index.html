@@ -53,4 +53,43 @@ document.getElementById('examCardTxt').innerHTML='<div style="border:2px solid #
 function renderFees(){let h=''; if(curFee==1) h='<h3>Fee Structure</h3><table><tr><th>Fee Type</th><th>Amount</th><th>Currency</th></tr><tr><td>Tuition</td><td>55500.00</td><td>KES</td></tr><tr><td>Quality Assurance</td><td>1000.00</td><td>KES</td></tr><tr><td>Statutory Fees</td><td>12000.00</td><td>KES</td></tr><tr><td><b>TOTAL</b></td><td><b>68500.00</b></td><td><b>KES</b></td></tr></table>'; if(curFee==2) h='<h3>Pending Fees Payment</h3><table><tr><th>Academic Year</th><th>Semester</th><th>Fee Type</th><th>Amount</th></tr><tr><td>2025-26</td><td>SEM '+curUser.sem+'</td><td>Tuition</td><td>0.00 - Cleared ✅</td></tr></table><p>No pending fees. You can download Exam Card.</p>'; if(curFee==3) h='<h3>Fees / Print Receipt</h3><table><tr><th>Academic Year</th><th>Receipt Date</th><th>Semester</th><th>Fee Type</th></tr><tr><td>2025-26</td><td>09/07/2026</td><td>SEM '+curUser.sem+'</td><td>Tuition</td></tr></table><button class="main" onclick="window.print()">🖨️ Print Receipt</button>'; document.getElementById('feeContent').innerHTML=h;}
 function render(){if(!curUser) return; let photo=curUser.photo||'https://via.placeholder.com/70'; document.getElementById('headPhoto').src=photo; document.getElementById('acPhoto').src=photo; document.getElementById('profPhoto').src=photo; document.getElementById('acName').innerText=curUser.name; document.getElementById('acInfo').innerText=curUser.course+" | Year "+curUser.year+" Sem "+curUser.sem+" | Roll: "+curUser.roll; document.getElementById('uploadTxt').innerText=(COURSES[curUser.course][curUser.sem][0][0])+" - Chapter 4 Notes.pdf"; let units=(COURSES[curUser.course]||{})[parseInt(curUser.sem)]||[]; document.getElementById('subjects').innerHTML=units.map(u=>'<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin:6px 0"><b>'+u[0]+' ( '+u[0]+' )</b><br>'+u[1]+'<br>Chapter<br>Weekly Lec. | Syllabus</div>').join(''); document.getElementById('profTxt').innerHTML='Name: '+curUser.name+'<br>Roll: '+curUser.roll+'<br>Course: '+curUser.course+'<br>Year: '+curUser.year+' Sem: '+curUser.sem+'<br>Your Phone: '+curUser.phone+'<br>Guardian: '+curUser.guardian; document.getElementById('contactTxt').innerHTML='Your Phone: '+curUser.phone+'<br>Guardian: '+curUser.guardian+'<br>Registrar: 070000000009<br>Exams: 070000000009<br>Finance: 070000000009'; document.getElementById('examRegTxt').innerText='Register for '+curUser.course+' Year '+curUser.year+' Sem '+curUser.sem; document.getElementById('examRegList').innerHTML=units.map(u=>'<p>☑️ '+u[0]+' - '+u[1]+'</p>').join(''); document.getElementById('suppList').innerHTML=units.map(u=>'<p><input type="checkbox"> '+u[0]+' - '+u[1]+' (Supplementary)</p>').join(''); padding:12px;border-radius:10px"><h3 style="text-align:center">MIKISH UNIVERSITY<br>EXAM CARD</h3><div style="display:flex;gap:12px"><img src="'+photo+'" style="width:80px;height:80px;border-radius:8px"><div>Name: '+curUser.name+'<br>Roll: '+curUser.roll+'<br>Course: '+curUser.course+'<br>Year: '+curUser.year+' Sem: '+curUser.sem+'<br>Status: '+(localStorage.getItem('mikish_exam_'+curUser.roll)||'Not Registered')+'</div></div><h4>Units Registered</h4><table><tr><th>No.</th><th>Code</th><th>Unit Name</th><th>Venue</th><th>Date</th></tr>'+units.map((u,i)=>'<tr><td>'+(i+1)+'</td><td>'+u[0]+'</td><td>'+u[1]+'</td><td>Hall '+(i+1)+'</td><td>Day '+(i+1)+'</td></tr>').join('')+'</table><p>Signature: ______________ &nbsp; Stamp: ______________</p></div>'; document.getElementById('econtentList').innerHTML=units.map(u=>'<p>📄 '+u[0]+' - '+u[1]+' Notes.pdf <button onclick="alert(\'Downloading '+u[0]+'\')">Download</button></p>').join(''); document.getElementById('unitRegTxt').innerText='Register units for '+curUser.course+' Sem '+curUser.sem; document.getElementById('unitRegList').innerHTML=units.map(u=>'<p><input type="checkbox" checked> '+u[0]+' - '+u[1]+'</p>').join(''); document.getElementById('ttTitle').innerText='SEM '+curUser.sem+' | '+curUser.course+' Year '+curUser.year; let days=["MON","TUE","WED","THU","FRI"]; let g='<div class="tt"><div class="h">Time</div>'+days.map(x=>'<div class="h">'+x+'</div>').join(''); let rows=[["8-10",0,1,2,3,4],["10-11","BREAK","BREAK","BREAK","BREAK","BREAK"],["11-1",1,2,3,4,0],["1-2","LUNCH","LUNCH","LUNCH","LUNCH","LUNCH"],["2-4",2,3,4,0,1],["4-5","Tutorial "+units[0][0],"-","Tutorial "+units[1][0],"-","Sports"]]; rows.forEach(r=>{g+='<div><b>'+r[0]+'</b></div>'; for(let i=1;i<=5;i++){let v=r[i]; let cls=typeof v==="number"?"lec":""; g+='<div class="'+cls+'">'+(typeof v==="number"?units[v][0]+" "+units[v][1]:v)+'</div>'}}); g+='</div>'; document.getElementById('ttGrid').innerHTML='<table><tr><th>Time</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th></tr><tr><td>8-10</td><td>'+units[0][0]+'</td><td>'+units[1][0]+'</td><td>'+units[2][0]+'</td><td>'+units[3][0]+'</td><td>'+units[4][0]+'</td></tr><tr><td>11-1</td><td>'+units[1][0]+'</td><td>'+units[2][0]+'</td><td>'+units[3][0]+'</td><td>'+units[4][0]+'</td><td>'+units[0][0]+'</td></tr><tr><td>2-4</td><td>'+units[2][0]+'</td><td>'+units[3][0]+'</td><td>'+units[4][0]+'</td><td>'+units[0][0]+'</td><td>'+units[1][0]+'</td></tr></table>'; renderResults(); renderFees(); searchBook('');}
 let sess=localStorage.getItem('mikish_session'); if(sess){let users=JSON.parse(localStorage.getItem('mikish_users')||"{}"); if(users[sess]){curUser=users[sess]; curSem=parseInt(curUser.sem);}}
-</script></body></html>
+</script>
+<script>
+// FIX LOGIN - runs even if old code broke
+function renderSavedFix(){
+  try{
+    let users=JSON.parse(localStorage.getItem('mikish_users')||"{}");
+    // Create DEMO if no users at all
+    if(Object.keys(users).length==0){
+      users["DEMO"]={name:"MWIKA TELVIN",roll:"DEMO",pass:"1234",course:"BBA - Business Administration",year:"1",sem:"1",phone:"070000000009",guardian:"070000000009",photo:""};
+      localStorage.setItem('mikish_users',JSON.stringify(users));
+    }
+    let box=document.getElementById('savedBox');
+    if(box){
+      let keys=Object.keys(users);
+      box.innerHTML='<b>Saved Members - Tap to Login:</b><br><small>Demo: Roll DEMO / Pass 1234</small>'+keys.map(k=>'<div style="border:1px solid #ddd;padding:10px;border-radius:8px;margin:6px 0;cursor:pointer;background:#f9f9f9" onclick="document.getElementById(\'lRoll\').value=\''+k+'\';alert(\'Roll filled: '+k+' - Now type password\')">👤 '+users[k].name+'<br><small>'+k+' | '+users[k].course+'</small></div>').join('');
+    }
+  }catch(e){console.log(e)}
+}
+function doLoginFix(){
+  try{
+    let roll=document.getElementById('lRoll').value.trim();
+    let pass=document.getElementById('lPass').value.trim();
+    if(!roll||!pass){alert("Type Roll No and Password");return}
+    let users=JSON.parse(localStorage.getItem('mikish_users')||"{}");
+    if(!users[roll]){alert("Account not found for "+roll+". Tap Create Account first. Or use DEMO / 1234");return}
+    if(users[roll].pass!==pass){alert("Wrong password for "+roll);return}
+    localStorage.setItem('mikish_session',roll);
+    location.reload();
+  }catch(e){alert("Login error: "+e)}
+}
+// Attach fix to buttons after page loads
+setTimeout(()=>{
+  renderSavedFix();
+  let btn=document.querySelector('#loginPage button.main');
+  // Find LOGIN button (first main button in loginPage)
+  let logins=document.querySelectorAll('#loginPage button');
+  logins.forEach(b=>{ if(b.innerText.trim()=="LOGIN"){ b.onclick=doLoginFix; } });
+}, 500);
+</script>
+</body></html>
