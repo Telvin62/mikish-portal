@@ -54,4 +54,42 @@ function getUnits(){var units=[]; try{units=(COURSES[curUser.course]||{})[parseI
 function downloadExamCard(){var card=document.getElementById('examCardTxt').innerText; var blob=new Blob(['MIKISH UNIVERSITY - MERU\nEXAM CARD\n\n'+card],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Mikish-Exam-Card-'+curUser.roll+'.txt'; a.click(); alert('Exam Card Downloaded to Phone! Check Downloads.');} function getSemUnits(sem){try{return (COURSES[curUser.course]||{})[sem]||[];}catch(e){return [];} }
 function getCatForSem(sem, catNo){var units=getSemUnits(sem); var out=[]; for(var i=0;i<units.length;i++){var mark=''; if(catNo==1){mark=18+(i*2)%10; if(sem==3 && i<2) mark=[21,13][i];} else {mark=20+(i*2)%10;} out.push([units[i][0],30,mark]);} return out;}
 function getResultForSem(sem){var units=getSemUnits(sem); var grades=['A','B','B','A','C','D','B']; var out=[]; for(var i=0;i<units.length;i++){out.push([units[i][0],units[i][1],'3.00',grades[i%grades.length],'Pass']);} return out;}
-</script><script>function fillDash(){try{if(typeof curUser!=='undefined'&&curUser){document.getElementById('dashName').innerText=curUser.name;document.getElementById('dashRoll').innerText=curUser.roll;document.getElementById('dashCourse').innerText=curUser.course;document.getElementById('dashYear').innerText=curUser.year;document.getElementById('todayTxt').innerText=new Date().toDateString();}}catch(e){}}setInterval(fillDash,1000);</script></body></html>
+
+function fillCatResult(){
+  var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
+  if(!a) return;
+  var units=[];
+  try{ if(typeof getSemUnits==='function') units=getSemUnits(); }catch(e){}
+  if(!units||!units.length){ units=[['BIT3201','Advanced Programming'],['BIT3101','System Analysis'],['BIT4221','Project Management'],['ABCU001','Critical Thinking'],['BIT3102','Software Eng'],['BIT1201','Discrete Maths'],['BIT2118','Operating Systems']]; }
+  function mkTable(cat){
+    var h='<h3>CAT '+cat+'</h3><table><tr><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th></tr>';
+    units.forEach(function(x){
+      var s=0; for(var i=0;i<x[0].length;i++) s+=x[0].charCodeAt(i);
+      var m=(s+cat*7)%31;
+      h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+m+'</td><td>-</td></tr>';
+    });
+    return h+'</table>';
+  }
+  a.innerHTML=mkTable(1);
+  if(b) b.innerHTML=mkTable(2);
+}
+</script><script>function fillDash(){try{if(typeof curUser!=='undefined'&&curUser){document.getElementById('dashName').innerText=curUser.name;document.getElementById('dashRoll').innerText=curUser.roll;document.getElementById('dashCourse').innerText=curUser.course;document.getElementById('dashYear').innerText=curUser.year;document.getElementById('todayTxt').innerText=new Date().toDateString();}}catch(e){}}setInterval(fillDash,1000);
+function fillCatResult(){
+  var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
+  if(!a) return;
+  var units=[];
+  try{ if(typeof getSemUnits==='function') units=getSemUnits(); }catch(e){}
+  if(!units||!units.length){ units=[['BIT3201','Advanced Programming'],['BIT3101','System Analysis'],['BIT4221','Project Management'],['ABCU001','Critical Thinking'],['BIT3102','Software Eng'],['BIT1201','Discrete Maths'],['BIT2118','Operating Systems']]; }
+  function mkTable(cat){
+    var h='<h3>CAT '+cat+'</h3><table><tr><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th></tr>';
+    units.forEach(function(x){
+      var s=0; for(var i=0;i<x[0].length;i++) s+=x[0].charCodeAt(i);
+      var m=(s+cat*7)%31;
+      h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+m+'</td><td>-</td></tr>';
+    });
+    return h+'</table>';
+  }
+  a.innerHTML=mkTable(1);
+  if(b) b.innerHTML=mkTable(2);
+}
+</script></body></html>
