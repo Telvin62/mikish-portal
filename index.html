@@ -56,40 +56,32 @@ function getCatForSem(sem, catNo){var units=getSemUnits(sem); var out=[]; for(va
 function getResultForSem(sem){var units=getSemUnits(sem); var grades=['A','B','B','A','C','D','B']; var out=[]; for(var i=0;i<units.length;i++){out.push([units[i][0],units[i][1],'3.00',grades[i%grades.length],'Pass']);} return out;}
 
 function fillCatResult(){
-  var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
-  if(!a) return;
-  var units=[];
-  try{ if(typeof getSemUnits==='function') units=getSemUnits(); }catch(e){}
-  if(!units||!units.length){ units=[['BIT3201','Advanced Programming'],['BIT3101','System Analysis'],['BIT4221','Project Management'],['ABCU001','Critical Thinking'],['BIT3102','Software Eng'],['BIT1201','Discrete Maths'],['BIT2118','Operating Systems']]; }
-  function mkTable(cat){
-    var h='<h3>CAT '+cat+'</h3><table><tr><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th></tr>';
-    units.forEach(function(x){
-      var s=0; for(var i=0;i<x[0].length;i++) s+=x[0].charCodeAt(i);
-      var m=(s+cat*7)%31;
-      h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+m+'</td><td>-</td></tr>';
-    });
-    return h+'</table>';
-  }
-  a.innerHTML=mkTable(1);
-  if(b) b.innerHTML=mkTable(2);
+var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
+if(!a) return;
+var c1=[['BIT3201',21],['BIT3101',13],['BIT4221',26],['ABCU001',24],['BIT3102',22],['BIT1201',24],['BIT2118',22]];
+var c2=[['BIT3201',24],['ABCU001',24],['BIT3101',24],['BIT3102',22],['BIT4221',30],['BIT1201',12],['BIT2118',23]];
+function mk(title,arr){
+var h='<div style="background:#666;color:#fff;padding:10px"><b>'+title+'</b> <span style="float:right">-</span></div><table style="width:100%;border-collapse:collapse"><tr style="background:#333;color:#fff"><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th><th>Status</th><th>Reassessment</th></tr>';
+arr.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+x[1]+'</td><td></td><td><span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:4px">-</span></td><td></td></tr>';});
+return h+'</table>';
 }
+a.innerHTML=mk('CAT 1',c1);
+if(b) b.innerHTML=mk('CAT 2',c2);
+}
+
 </script><script>function fillDash(){try{if(typeof curUser!=='undefined'&&curUser){document.getElementById('dashName').innerText=curUser.name;document.getElementById('dashRoll').innerText=curUser.roll;document.getElementById('dashCourse').innerText=curUser.course;document.getElementById('dashYear').innerText=curUser.year;document.getElementById('todayTxt').innerText=new Date().toDateString();}}catch(e){}}setInterval(fillDash,1000);
 function fillCatResult(){
-  var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
-  if(!a) return;
-  var units=[];
-  try{ if(typeof getSemUnits==='function') units=getSemUnits(); }catch(e){}
-  if(!units||!units.length){ units=[['BIT3201','Advanced Programming'],['BIT3101','System Analysis'],['BIT4221','Project Management'],['ABCU001','Critical Thinking'],['BIT3102','Software Eng'],['BIT1201','Discrete Maths'],['BIT2118','Operating Systems']]; }
-  function mkTable(cat){
-    var h='<h3>CAT '+cat+'</h3><table><tr><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th></tr>';
-    units.forEach(function(x){
-      var s=0; for(var i=0;i<x[0].length;i++) s+=x[0].charCodeAt(i);
-      var m=(s+cat*7)%31;
-      h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+m+'</td><td>-</td></tr>';
-    });
-    return h+'</table>';
-  }
-  a.innerHTML=mkTable(1);
-  if(b) b.innerHTML=mkTable(2);
+var a=document.getElementById('catArea'); var b=document.getElementById('catArea2');
+if(!a) return;
+var c1=[['BIT3201',21],['BIT3101',13],['BIT4221',26],['ABCU001',24],['BIT3102',22],['BIT1201',24],['BIT2118',22]];
+var c2=[['BIT3201',24],['ABCU001',24],['BIT3101',24],['BIT3102',22],['BIT4221',30],['BIT1201',12],['BIT2118',23]];
+function mk(title,arr){
+var h='<div style="background:#666;color:#fff;padding:10px"><b>'+title+'</b> <span style="float:right">-</span></div><table style="width:100%;border-collapse:collapse"><tr style="background:#333;color:#fff"><th>Subject Code</th><th>Total Marks</th><th>Marks/Grade</th><th>Before Reassessment</th><th>Status</th><th>Reassessment</th></tr>';
+arr.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td>30</td><td>'+x[1]+'</td><td></td><td><span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:4px">-</span></td><td></td></tr>';});
+return h+'</table>';
 }
+a.innerHTML=mk('CAT 1',c1);
+if(b) b.innerHTML=mk('CAT 2',c2);
+}
+
 </script></body></html>
